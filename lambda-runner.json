@@ -1,0 +1,31 @@
+{
+  "SourceRepositories": [
+    ".",
+    "..\\PlatformLibrary"
+  ],
+  "Lambdas": [
+    "SubscriptionAPIAddAddOnItemToCart",
+    "SubscriptionAPICancelAddOnItem",
+    "SubscriptionAPICancelSubscription",
+    "SubscriptionAPICheckoutAddOnItems",
+    "SubscriptionAPICreateAddOnMenuItem",
+    "SubscriptionAPICreateSubscriptionAddOnItem",
+    "SubscriptionAPIGetAddOnMenuItem",
+    "SubscriptionAPIGetAddOnMenuItems",
+    "SubscriptionAPIGetChannelActivity",
+    "SubscriptionAPIGetSubscription",
+    "SubscriptionAPIGetSubscriptionAddOnItem",
+    "SubscriptionAPIGetSubscriptionAddOnItems",
+    "SubscriptionAPIGetSubscriptionSummary",
+    "SubscriptionAPIProcessAddOnItems",
+    "SubscriptionAPIProcessSubscription",
+    "SubscriptionAPIProcessSubscriptionActivity",
+    "SubscriptionAPIProcessUpdateSubscription",
+    "SubscriptionAPIRemoveAddOnMenuItem",
+    "SubscriptionAPIRemoveSubscriptionAddOnItem",
+    "SubscriptionAPISetCustomSubscription",
+    "SubscriptionAPIUpdateAddOnMenuItem",
+    "SubscriptionAPIUpdateSubscription",
+    "SubscriptionAPIUpdateSubscriptionAddOnItem"
+  ]
+}

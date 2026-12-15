@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <GenerateRuntimeConfigurationFiles>true</GenerateRuntimeConfigurationFiles>
+    <AWSProjectType>Lambda</AWSProjectType>
+    <RootNamespace>ScanPay.Lambda.GetChannelActivity</RootNamespace>
+    <AssemblyName>ScanPay.Lambda.GetChannelActivity</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="OrganizationAPIService\**" />
+    <EmbeddedResource Remove="OrganizationAPIService\**" />
+    <None Remove="OrganizationAPIService\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="Charity.cs" />
+    <Compile Remove="Contact.cs" />
+    <Compile Remove="CoverageArea.cs" />
+    <Compile Remove="ImportFile.cs" />
+    <Compile Remove="References.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove=".gitattributes" />
+    <None Remove=".gitignore" />
+    <None Remove=".gitmodules" />
+  </ItemGroup>
+
+  <ItemGroup>
+      <PackageReference Include="Amazon.Lambda.Core" Version="2.7.0" />
+    <PackageReference Include="Amazon.Lambda.Serialization.Json" Version="2.2.4" />
+  </ItemGroup>
+  <ItemGroup>
+    <DotNetCliToolReference Include="Amazon.Lambda.Tools" Version="2.2.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="OrganizationAPIService\PlatformLibrary\QueueModel\QueueModel.csproj" />
+    <ProjectReference Include="OrganizationAPIService\PlatformLibrary\UtilityModel\UtilityModel.csproj" />
+  </ItemGroup>
+</Project>

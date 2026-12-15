@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <GenerateRuntimeConfigurationFiles>true</GenerateRuntimeConfigurationFiles>
+    <AWSProjectType>Lambda</AWSProjectType>
+    <RootNamespace>ScanPay.Lambda.GetSubscriptionSummary</RootNamespace>
+    <AssemblyName>ScanPay.Lambda.GetSubscriptionSummary</AssemblyName>
+    <DefaultItemExcludes>$(DefaultItemExcludes);**\bin\**;**\obj\**;**\artifacts\**;_git_metadata_backup\**;**\_git_metadata_backup\**</DefaultItemExcludes>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="OrganizationAPIService\**" />
+    <Compile Remove="SubscriptionAPIService\**" />
+    <EmbeddedResource Remove="OrganizationAPIService\**" />
+    <EmbeddedResource Remove="SubscriptionAPIService\**" />
+    <None Remove="OrganizationAPIService\**" />
+    <None Remove="SubscriptionAPIService\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="Charity.cs" />
+    <Compile Remove="Contact.cs" />
+    <Compile Remove="CoverageArea.cs" />
+    <Compile Remove="ImportFile.cs" />
+    <Compile Remove="References.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove=".gitattributes" />
+    <None Remove=".gitignore" />
+    <None Remove=".gitmodules" />
+  </ItemGroup>
+
+  <ItemGroup>
+      <PackageReference Include="Amazon.Lambda.Core" Version="2.8.1" />
+    <PackageReference Include="Amazon.Lambda.Serialization.Json" Version="2.2.5" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\PlatformLibrary\DataModel\DataModel.csproj" />
+    <ProjectReference Include="..\..\PlatformLibrary\SubscriptionModel\SubscriptionModel.csproj" />
+    <ProjectReference Include="..\..\PlatformLibrary\UtilityModel\UtilityModel.csproj" />
+    <ProjectReference Include="..\SubscriptionAPIService\SubscriptionService.csproj" />
+  </ItemGroup>
+</Project>

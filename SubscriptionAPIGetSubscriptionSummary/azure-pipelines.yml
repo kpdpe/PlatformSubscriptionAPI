@@ -1,0 +1,30 @@
+# ASP.NET Core
+# Build and test ASP.NET Core projects targeting .NET Core.
+# Add steps that run tests, create a NuGet package, deploy
+# https://docs.microsoft.com/azure/devops/pipelines/languages/dotnet-core
+
+trigger:
+- master
+- main
+- dev
+- qa
+- stg
+- prod
+
+resources:
+  repositories:
+    - repository: PlatformPipelineTemplate
+      type: github
+      name: scanpay-io/PlatformPipelineTemplate
+      endpoint: scanpay-io
+      
+pool:
+  vmImage: 'ubuntu-latest'
+    
+variables:
+- group: build_variables
+
+steps:    
+  - template: 'build-upload-function.yml@PlatformPipelineTemplate'
+    parameters:
+      functionName: scanpay_get_subscription_summary
